@@ -1,0 +1,422 @@
+/* author:https://codepen.io/ecemgo/pen/vYVWKXG
+Ecem Gokdogan  */
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800;900&display=swap");
+
+:root {
+  --text-clr: #e0e8ef; /* Texte clair pour les éléments sur fond sombre/flou */
+  --error-clr: #b02546; /* Rouge d'erreur */
+  --success-clr: #2ecc71; /* Vert de succès */
+  --primary-button-clr: #b586b9; /* Couleur principale des boutons */
+  --primary-button-hover-clr: #68496b; /* Couleur au survol des boutons */
+  --background-image: url(https://github.com/ecemgo/mini-samples-great-tricks/assets/13468728/1de12dfa-1ee7-4374-999a-8a8528504d1f); /* Image de fond par défaut */
+}
+
+/* ---------- RESET & BASE (Adapté au style Glassmorphism) ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Nunito", sans-serif; /* Utilise la police Nunito */
+}
+
+body {
+  display: flex;
+  flex-direction: column; /* Pour permettre le menu en haut et le contenu en dessous */
+  align-items: center; /* Centrer le contenu horizontalement */
+  justify-content: flex-start; /* Aligner le contenu en haut */
+  background: var(--background-image); /* Utilise l'image de fond glassmorphism */
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed; /* L'image de fond reste fixe */
+  min-height: 100vh;
+  color: var(--text-clr); /* Couleur de texte par défaut claire */
+  line-height: 1.6;
+  padding: 20px; /* Padding global pour la page */
+}
+
+h1, h2, h3 {
+  font-size: 1.6rem; /* Taille de titre par défaut du modèle */
+  color: var(--text-clr);
+  text-align: center;
+  padding-top: 20px; /* Ajout d'un padding pour les titres */
+  margin-bottom: 20px; /* Marge par défaut pour les titres */
+}
+
+p {
+  margin-bottom: 15px;
+}
+
+a {
+  color: var(--text-clr); /* Liens par défaut en couleur texte */
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+a:hover {
+  text-decoration: underline;
+  color: #fff; /* Blanc pur au survol */
+}
+
+/* ---------- NAVIGATION (Adapté au style Glassmorphism) ---------- */
+nav {
+  background: rgba(200, 200, 224, 0.1); /* Fond semi-transparent */
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 5px; /* Coins légèrement arrondis */
+  padding: 15px 30px;
+  display: flex;
+  justify-content: center; /* Centrer les liens du menu */
+  gap: 30px;
+  align-items: center;
+  flex-wrap: wrap;
+  width: min(90%, 1200px); /* Largeur du menu adaptative */
+  margin-bottom: 30px; /* Marge en dessous du menu */
+}
+
+nav a {
+  color: var(--text-clr);
+  font-weight: 600;
+  font-size: 1.1rem;
+  padding: 5px 10px;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+nav a:hover {
+  color: #fff; /* Blanc pur au survol */
+  text-decoration: none; /* Pas de soulignement au survol pour le menu */
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--text-clr); /* Soulignement de la couleur du texte */
+    transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+    width: 100%;
+    background-color: #fff; /* Soulignement blanc au survol */
+}
+
+/* ---------- MESSAGES (Adapté au style Glassmorphism) ---------- */
+.message {
+    margin: 20px auto;
+    padding: 12px 20px;
+    border-radius: 5px;
+    font-weight: 600;
+    font-size: 1rem;
+    text-align: center;
+    max-width: 600px;
+    background: rgba(200, 200, 224, 0.2); /* Fond semi-transparent */
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    color: var(--text-clr); /* Texte clair par défaut */
+}
+
+.message.success {
+    background-color: rgba(46, 204, 113, 0.2); /* Vert de succès translucide */
+    color: var(--success-clr);
+    border-color: rgba(46, 204, 113, 0.4);
+}
+
+.message.error {
+    background-color: rgba(176, 37, 70, 0.2); /* Rouge d'erreur translucide */
+    color: var(--error-clr);
+    border-color: rgba(176, 37, 70, 0.4);
+}
+
+/* ---------- BOUTONS (Adapté au style Glassmorphism) ---------- */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    font-size: 1rem;
+    border-radius: 5px;
+    text-decoration: none;
+    color: #fff;
+    background: var(--primary-button-clr); /* Couleur de bouton principale */
+    border: none;
+    cursor: pointer;
+    transition: all 0.4s linear;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 1px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.btn:hover {
+    background: var(--primary-button-hover-clr); /* Couleur au survol */
+    transform: translateY(-2px); /* Léger effet de pop */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.btn-add {
+    background-color: #2ecc71; /* Vert de succès */
+}
+.btn-add:hover {
+    background-color: #27ae60;
+}
+
+.btn-edit {
+    background-color: #f39c12; /* Orange */
+}
+.btn-edit:hover {
+    background-color: #e67e22;
+}
+
+.btn-delete {
+    background-color: var(--error-clr); /* Rouge d'erreur */
+}
+.btn-delete:hover {
+    background-color: #a01f3e;
+}
+
+/* ---------- FORMULAIRES (Adapté au style Glassmorphism) ---------- */
+.form-card, .filter-form { /* Applique ce style à la carte de formulaire et au formulaire de filtre */
+    background: rgba(200, 200, 224, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 5px;
+    overflow: hidden;
+    width: min(550px, 95%); /* Largeur du formulaire */
+    margin: 30px auto; /* Centrer le formulaire */
+    padding: 30px 40px; /* Padding intérieur */
+}
+
+/* Styles spécifiques au formulaire de filtre pour la disposition */
+.filter-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: flex-end;
+    width: min(800px, 95%); /* Plus large pour le filtre */
+}
+
+.filter-group {
+    flex: 1;
+    min-width: 200px;
+}
+
+label {
+  display: block; /* S'assure que les labels sont en bloc */
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-clr);
+  margin-bottom: 8px;
+  margin-top: 15px; /* Marge supérieure pour les labels */
+}
+
+input[type="text"],
+input[type="date"],
+input[type="number"],
+input[type="tel"],
+select,
+textarea {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.1); /* Fond translucide */
+  color: var(--text-clr); /* Couleur de texte claire */
+  font-size: 0.9rem;
+  font-weight: 500;
+  outline: 2px solid rgba(162, 183, 211, 0.6); /* Bordure d'input subtile */
+  border-radius: 4px;
+  border: 0;
+  padding: 10px;
+  margin-bottom: 5px; /* Marge en bas pour le petit texte d'erreur/validation */
+  transition: all 0.2s;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 3px dotted var(--text-clr); /* Bordure pointillée au focus */
+  background: rgba(255, 255, 255, 0.2); /* Légèrement plus opaque au focus */
+}
+
+/* Adaptations pour le "autofill" si besoin, bien que moins critique avec ce design */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: var(--text-clr);
+  background-color: rgba(255, 255, 255, 0.1) !important; /* Important pour forcer le style */
+}
+
+textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+/* Validation des inputs (basé sur le modèle) */
+.input-control.success input,
+.form-card .success input,
+.filter-form .success select {
+  outline: 3px dotted var(--success-clr);
+}
+
+.input-control.error input,
+.form-card .error input,
+.filter-form .error select {
+  outline: 3px dotted var(--error-clr);
+}
+
+/* Boutons de soumission dans les formulaires */
+.form-card button, .filter-form button[type="submit"] {
+  width: 100%;
+  background: var(--primary-button-clr);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-align: center;
+  text-transform: uppercase;
+  padding: 16px;
+  margin-top: 20px; /* Marge supérieure pour le bouton */
+  border-radius: 5px;
+  border: 0;
+  cursor: pointer;
+  transition: all 0.4s linear;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.form-card button:hover, .filter-form button[type="submit"]:hover {
+  background: var(--primary-button-hover-clr);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+}
+
+/* ---------- TABLE DES NOTES (Adapté au style Glassmorphism) ---------- */
+.notes-table {
+    width: min(95%, 1200px); /* Largeur du tableau adaptative */
+    margin: 30px auto;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: rgba(200, 200, 224, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 5px;
+    overflow: hidden; /* Important pour que les coins arrondis soient visibles */
+}
+
+.notes-table th, .notes-table td {
+    border: 1px solid rgba(255, 255, 255, 0.2); /* Bordure plus subtile */
+    padding: 15px;
+    text-align: left;
+    vertical-align: middle;
+    color: var(--text-clr); /* Texte clair */
+}
+
+.notes-table th {
+    background: rgba(104, 73, 107, 0.6); /* Couleur d'en-tête plus foncée et translucide */
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.05rem;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+/* Coins arrondis pour les th du haut */
+.notes-table th:first-child {
+    border-top-left-radius: 5px;
+}
+.notes-table th:last-child {
+    border-top-right-radius: 5px;
+}
+
+.notes-table tr:nth-child(even) { /* Alterner les couleurs de ligne */
+    background-color: rgba(255, 255, 255, 0.05); /* Lignes paires légèrement plus opaques */
+}
+
+.notes-table tr:hover {
+    background-color: rgba(255, 255, 255, 0.15); /* Plus opaque au survol */
+}
+
+/* Styles pour les inputs de note dans le tableau */
+.notes-table input[type="number"] {
+    width: 70px;
+    padding: 8px 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(162, 183, 211, 0.4);
+    border-radius: 4px;
+    font-size: 0.95rem;
+    text-align: center;
+    color: var(--text-clr);
+}
+
+.notes-table input[type="number"]:focus {
+    border-color: rgba(255, 255, 255, 0.6);
+    outline: 3px dotted var(--text-clr);
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.1);
+}
+
+/* Bouton "Enregistrer" dans le tableau (💾) */
+.notes-table button[name="update_note"] {
+    background: var(--success-clr);
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background-color 0.3s ease;
+    margin-left: 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.notes-table button[name="update_note"]:hover {
+    background: #27ae60;
+}
+
+/* Bouton "Supprimer" dans le tableau (🗑️) */
+.notes-table .btn-delete {
+    background: var(--error-clr);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: background-color 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.notes-table .btn-delete:hover {
+    background: #a01f3e;
+}
+
+/* Style pour le texte "Pas encore noté" */
+.notes-table .no-note-text {
+    color: rgba(224, 232, 239, 0.6); /* Gris clair translucide */
+    font-style: italic;
+    font-size: 0.9rem;
+}
+
+/* Message "Aucun étudiant trouvé" */
+.no-students-message {
+    text-align: center;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 800px;
+    background: rgba(200, 200, 224, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 5px;
+    color: var(--text-clr);
+}
+
